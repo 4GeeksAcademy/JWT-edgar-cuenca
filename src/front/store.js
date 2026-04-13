@@ -1,38 +1,24 @@
-export const initialStore=()=>{
-  return{
+export const initialStore = () => {
+  return {
     message: null,
-    todos: [
-      {
-        id: 1,
-        title: "Make the bed",
-        background: null,
-      },
-      {
-        id: 2,
-        title: "Do my homework",
-        background: null,
-      }
-    ]
+    token: sessionStorage.getItem("token") || null,
+    todos: []
   }
 }
 
 export default function storeReducer(store, action = {}) {
-  switch(action.type){
+  switch (action.type) {
     case 'set_hello':
-      return {
-        ...store,
-        message: action.payload
-      };
-      
-    case 'add_task':
+      return { ...store, message: action.payload };
 
-      const { id,  color } = action.payload
+    case 'set_token':
+      return { ...store, token: action.payload };
 
-      return {
-        ...store,
-        todos: store.todos.map((todo) => (todo.id === id ? { ...todo, background: color } : todo))
-      };
+    case 'logout':
+      sessionStorage.removeItem("token");
+      return { ...store, token: null };
+
     default:
-      throw Error('Unknown action.');
-  }    
+      return store;
+  }
 }
